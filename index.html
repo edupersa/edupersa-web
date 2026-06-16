@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luis Peraza — Full Stack &amp; AI Engineer</title>
+<meta name="description" content="Luis Peraza — Senior Full Stack & AI Engineer. React, TypeScript, Python, FastAPI, and Generative AI (LLMs, RAG). 4+ years building production web apps, backed by 13 years of engineering. Open to work." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Luis Peraza — Full Stack & AI Engineer" />
+<meta property="og:description" content="Building AI-powered products with React, FastAPI and LLMs. Reliability-first software, shaped by 13 years in industrial systems." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0B0E13;
+    --ink-2:#0F141C;
+    --panel:#141A24;
+    --panel-2:#1A212D;
+    --line:#242C3A;
+    --line-soft:#1C2330;
+    --text:#E7EAEF;
+    --muted:#8A94A6;
+    --muted-2:#5E6779;
+    --signal:#FF6A3D;
+    --signal-soft:#FF8a63;
+    --signal-dim:rgba(255,106,61,.14);
+    --steel:#5C7CA8;
+    --ok:#4FD18A;
+    --maxw:1120px;
+    --r:14px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 500px at 78% -8%, rgba(255,106,61,.10), transparent 60%),
+      radial-gradient(700px 600px at 0% 12%, rgba(92,124,168,.08), transparent 55%),
+      var(--ink);
+    color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--signal);color:#0B0E13}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  .mono{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .eyebrow{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--signal);display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:"";width:22px;height:1px;background:var(--signal);display:inline-block;
+  }
+
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:600;line-height:1.08;margin:0}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(11,14,19,.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:600;letter-spacing:.01em}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px var(--signal-dim)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.06em;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+    color:var(--text);border:1px solid var(--line);padding:8px 16px;border-radius:8px;
+    transition:border-color .2s,background .2s;
+  }
+  .nav-cta:hover{border-color:var(--signal);background:var(--signal-dim)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);width:40px;height:38px;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 40px;position:relative}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ok);border:1px solid rgba(79,209,138,.25);background:rgba(79,209,138,.07);
+    padding:6px 12px;border-radius:100px;margin-bottom:26px;
+  }
+  .status .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative}
+  .status .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ok);animation:ping 2.2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+  @media (prefers-reduced-motion: reduce){.status .pulse::after{animation:none}}
+
+  .hero h1{font-size:clamp(40px,7.2vw,76px);letter-spacing:-.02em;margin-bottom:18px}
+  .hero h1 .accent{color:var(--signal)}
+  .hero .lede{font-size:clamp(16px,2.1vw,19px);color:var(--muted);max-width:600px;margin:0 0 30px}
+  .hero .lede strong{color:var(--text);font-weight:500}
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em;
+    padding:12px 20px;border-radius:10px;border:1px solid var(--line);
+    transition:transform .18s,border-color .2s,background .2s,box-shadow .2s;
+  }
+  .btn svg{width:15px;height:15px}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--signal);color:#0B0E13;border-color:var(--signal);font-weight:500}
+  .btn-primary:hover{box-shadow:0 10px 30px -10px var(--signal)}
+  .btn-ghost:hover{border-color:var(--steel);background:rgba(92,124,168,.08)}
+
+  /* ---------- TELEMETRY SIGNATURE ---------- */
+  .telemetry{
+    margin-top:46px;border:1px solid var(--line);border-radius:var(--r);
+    background:linear-gradient(180deg,var(--panel),var(--ink-2));
+    overflow:hidden;
+  }
+  .telemetry-top{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    padding:13px 18px;border-bottom:1px solid var(--line-soft);
+  }
+  .telemetry-top .label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .telemetry-top .reading{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--signal)}
+  .telemetry svg{display:block;width:100%;height:auto}
+  .trace-base{fill:none;stroke:var(--steel);stroke-width:2;opacity:.55}
+  .trace-spike{fill:none;stroke:var(--signal);stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(255,106,61,.5))}
+  .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s cubic-bezier(.65,0,.35,1) forwards}
+  .draw.delay{animation-delay:1.5s;stroke-dashoffset:600;stroke-dasharray:600}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion: reduce){.draw{animation:none;stroke-dashoffset:0}}
+  .grid-line{stroke:var(--line-soft);stroke-width:1}
+  .axis-lab{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--muted-2);letter-spacing:.05em}
+  .node{fill:var(--ink);stroke:var(--steel);stroke-width:2}
+  .node-hot{fill:var(--ink);stroke:var(--signal);stroke-width:2.4}
+  .anno{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--muted);letter-spacing:.04em}
+  .anno-hot{fill:var(--signal)}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{margin-bottom:40px}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.015em;margin-top:14px;max-width:720px}
+  .sec-head .sub{color:var(--muted);margin-top:14px;max-width:600px}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .about-grid p{color:var(--muted);font-size:16.5px;margin:0 0 18px}
+  .about-grid p strong{color:var(--text);font-weight:500}
+  .stat-stack{display:grid;gap:14px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+  .stat .num{font-family:"Space Grotesk";font-size:30px;font-weight:600;color:var(--text);line-height:1}
+  .stat .num .u{color:var(--signal);font-size:20px}
+  .stat .cap{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+  /* ---------- PROJECTS ---------- */
+  .proj{
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,var(--panel),var(--ink-2));margin-bottom:28px;
+    transition:border-color .25s;
+  }
+  .proj:hover{border-color:#33405A}
+  .proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 28px 0;flex-wrap:wrap}
+  .proj-id{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
+  .proj h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin-top:8px}
+  .proj .tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.05em;color:var(--signal);border:1px solid var(--signal-dim);background:var(--signal-dim);padding:5px 11px;border-radius:100px;white-space:nowrap}
+  .live{display:inline-flex;align-items:center;gap:7px}
+  .live .d{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .proj-body{padding:18px 28px 8px}
+  .proj-body > p{color:var(--muted);margin:0 0 22px;max-width:760px}
+  .proj-body > p strong{color:var(--text);font-weight:500}
+
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin-bottom:22px}
+  .metric{background:var(--ink-2);padding:16px 18px}
+  .metric .m-num{font-family:"Space Grotesk";font-weight:600;font-size:22px;color:var(--text);line-height:1.05}
+  .metric .m-num .u{color:var(--signal)}
+  .metric .m-cap{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:7px;line-height:1.4}
+
+  .bullets{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:11px}
+  .bullets li{position:relative;padding-left:22px;color:var(--muted);font-size:15px}
+  .bullets li::before{content:"→";position:absolute;left:0;top:0;color:var(--signal);font-family:"JetBrains Mono",monospace}
+  .bullets li strong{color:var(--text);font-weight:500}
+
+  .stack-tags{display:flex;flex-wrap:wrap;gap:8px;padding:0 28px 22px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:5px 11px;border-radius:7px;transition:color .2s,border-color .2s}
+  .proj:hover .chip{border-color:#2C3647}
+  .proj-foot{display:flex;gap:10px;padding:0 28px 26px;flex-wrap:wrap}
+  .link-btn{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:9px 16px;border-radius:9px;border:1px solid var(--line);transition:border-color .2s,background .2s,transform .18s}
+  .link-btn svg{width:14px;height:14px}
+  .link-btn:hover{transform:translateY(-2px);border-color:var(--signal);background:var(--signal-dim)}
+
+  /* ---------- STACK ---------- */
+  .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stack-col{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--panel)}
+  .stack-col h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin:0 0 16px;font-weight:500}
+  .stack-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .stack-col li{font-size:14.5px;color:var(--text);display:flex;align-items:center;gap:9px}
+  .stack-col li::before{content:"";width:5px;height:5px;border-radius:1px;background:var(--steel);flex-shrink:0}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--signal),var(--steel) 30%,var(--line))}
+  .tl-item{position:relative;padding-bottom:34px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-29px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:2px solid var(--steel)}
+  .tl-item.hot::before{border-color:var(--signal);box-shadow:0 0 0 4px var(--signal-dim)}
+  .tl-when{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase}
+  .tl-role{font-family:"Space Grotesk";font-weight:600;font-size:18px;margin:5px 0 2px}
+  .tl-co{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--signal);margin-bottom:10px}
+  .tl-item p{color:var(--muted);margin:0;font-size:14.5px;max-width:680px}
+  .tl-item .tl-pts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .tl-item .tl-pts li{position:relative;padding-left:18px;color:var(--muted);font-size:14px}
+  .tl-item .tl-pts li::before{content:"·";position:absolute;left:4px;color:var(--steel);font-weight:700}
+  .tl-item .tl-pts li strong{color:var(--text);font-weight:500}
+
+  /* ---------- CONTACT ---------- */
+  .contact{border-top:1px solid var(--line-soft)}
+  .contact-card{
+    border:1px solid var(--line);border-radius:20px;padding:clamp(30px,5vw,56px);
+    background:
+      radial-gradient(600px 300px at 85% 0%, rgba(255,106,61,.10), transparent 60%),
+      linear-gradient(180deg,var(--panel),var(--ink-2));
+    text-align:center;
+  }
+  .contact-card h2{font-size:clamp(28px,5vw,46px);letter-spacing:-.02em;margin-bottom:16px}
+  .contact-card h2 .accent{color:var(--signal)}
+  .contact-card p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+  .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .contact-meta{margin-top:34px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+  .contact-meta span{display:inline-flex;align-items:center;gap:8px}
+
+  footer.site{padding:36px 0 50px;border-top:1px solid var(--line-soft)}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .foot-inner .mono{margin:0}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .stack-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:680px){
+    .nav-links{
+      display:none;position:absolute;top:64px;left:0;right:0;
+      flex-direction:column;gap:0;background:var(--ink-2);border-bottom:1px solid var(--line);padding:8px 0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 24px;width:100%}
+    .nav-links .nav-cta{margin:8px 24px;text-align:center}
+    .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+    .metrics{grid-template-columns:1fr}
+    .stack-grid{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero{padding:48px 0 24px}
+  }
+
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>Luis&nbsp;Peraza</a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#path">Path</a>
+      <a href="mailto:leperazas@gmail.com" class="nav-cta">Get in touch</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <div class="status"><span class="pulse"></span>Open to work · Remote / Spain / EU</div>
+    <h1>Full&nbsp;Stack &amp; <span class="accent">AI&nbsp;Engineer</span><br>building products that ship.</h1>
+    <p class="lede">I turn business problems into <strong>production software</strong> — React &amp; FastAPI front-to-back, with <strong>Generative AI</strong> (LLMs, RAG, prompt engineering) woven in where it actually moves the needle. <strong>13 years</strong> of engineering taught me to build systems where failure isn't an option.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://viral-scout-yt.vercel.app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        See ViralScout live
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/edupersa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/edupersa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- ===== SIGNATURE: CAREER TELEMETRY ===== -->
+    <div class="telemetry" aria-hidden="true">
+      <div class="telemetry-top">
+        <span class="label">Career signal · views vs. baseline</span>
+        <span class="reading">▲ outlier detected · 2025</span>
+      </div>
+      <svg viewBox="0 0 960 280" preserveAspectRatio="xMidYMid meet" role="img">
+        <!-- grid -->
+        <line class="grid-line" x1="40" y1="70"  x2="920" y2="70"/>
+        <line class="grid-line" x1="40" y1="130" x2="920" y2="130"/>
+        <line class="grid-line" x1="40" y1="190" x2="920" y2="190"/>
+        <line class="grid-line" x1="40" y1="240" x2="920" y2="240"/>
+
+        <!-- baseline: 13 years industrial -->
+        <path class="trace-base draw" d="M40,205 L100,200 L150,208 L210,198 L270,206 L330,199 L390,207 L450,200 L500,202 L540,196 C580,188 610,174 640,168 L680,164"/>
+
+        <!-- spike: pivot into AI / full-stack -->
+        <path class="trace-spike draw delay" d="M680,164 C720,156 745,120 770,92 C795,62 815,48 845,44 L880,42"/>
+
+        <!-- nodes -->
+        <circle class="node" cx="40" cy="205" r="4.5"/>
+        <circle class="node" cx="540" cy="196" r="4.5"/>
+        <circle class="node-hot" cx="680" cy="164" r="5"/>
+        <circle class="node-hot" cx="880" cy="42" r="6"/>
+
+        <!-- annotations -->
+        <text class="anno" x="40"  y="232">2011 · INDUSTRIAL</text>
+        <text class="anno" x="470" y="232">2022 · SOFTWARE</text>
+        <text class="anno anno-hot" x="700" y="34">2025 · AI + FULL-STACK</text>
+
+        <!-- axis -->
+        <text class="axis-lab" x="40"  y="262">PLC · SCADA · STEEL · ENERGY</text>
+        <text class="axis-lab" x="700" y="262" text-anchor="start">REACT · FASTAPI · LLM</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The thesis</span>
+      <h2>Most engineers learned to ship fast. I first learned what happens when something breaks.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>For 13 years I built and recovered <strong>industrial systems</strong> — PLC migrations in steel mills, automated test benches for renewable-energy inverters, control logic that ran 24/7 where downtime cost real money. Failure wasn't a bug ticket; it was a molten-steel spill.</p>
+        <p>For the last <strong>4+ years</strong> I've channelled that discipline into modern software: production web apps in <strong>React 19, TypeScript, Python and FastAPI</strong>, and Generative-AI products built on <strong>LLMs, RAG and prompt engineering</strong>. I own the whole SDLC — architecture, async backends, clean frontends, CI/CD and cloud deployment.</p>
+        <p>The result is software that's built to <strong>survive contact with production</strong>: layered architecture, strong typing, real tests, and a habit of asking what fails before asking what ships.</p>
+      </div>
+      <div class="stat-stack">
+        <div class="stat"><div class="num">13<span class="u">yrs</span></div><div class="cap">Engineering across EU · USA · LATAM</div></div>
+        <div class="stat"><div class="num">4+<span class="u">yrs</span></div><div class="cap">Production web &amp; AI development</div></div>
+        <div class="stat"><div class="num">2</div><div class="cap">AI products shipped — PoC to live SaaS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK / PROJECTS ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Selected work</span>
+      <h2>Two products. From whiteboard to live URL.</h2>
+      <p class="sub">Each one owned end-to-end: problem framing, architecture, code, deployment.</p>
+    </div>
+
+    <!-- PROJECT 01 — ViralScout -->
+    <article class="proj">
+      <div class="proj-head">
+        <div>
+          <div class="proj-id">/ 01 — Live SaaS · sole author</div>
+          <h3>ViralScout</h3>
+        </div>
+        <span class="tag live"><span class="d"></span>Live · viral-scout-yt.vercel.app</span>
+      </div>
+      <div class="proj-body">
+        <p>A full-stack tool that helps YouTube creators spot <strong>viral opportunities</strong>. Describe a niche, AI generates optimized keywords, and a custom <strong>outlier score</strong> (a video's views ÷ its channel's 30-day average) surfaces the statistically anomalous hits worth replicating.</p>
+
+        <div class="metrics">
+          <div class="metric"><div class="m-num">10<span class="u">k</span></div><div class="m-cap">/day API quota solved via dual cache</div></div>
+          <div class="metric"><div class="m-num">100<span class="u">%</span></div><div class="m-cap">Async I/O · layered architecture</div></div>
+          <div class="metric"><div class="m-num">CI/CD</div><div class="m-cap">ruff · mypy · pytest · vitest</div></div>
+        </div>
+
+        <ul class="bullets">
+          <li>Built a <strong>strict layered backend</strong> — FastAPI, SQLAlchemy 2.0 async, Repository pattern, Pydantic DTOs, custom exception hierarchy, fully typed.</li>
+          <li>Integrated <strong>Google Gemini</strong> for structured keyword generation from natural-language niches, with prompt versioning and output validation.</li>
+          <li>Engineered a <strong>PostgreSQL + Redis</strong> caching system to stay inside YouTube's free-tier quota while keeping the UX fast.</li>
+          <li>Containerized the whole stack with Docker Compose and shipped <strong>automated CI/CD</strong> to Railway + Vercel.</li>
+        </ul>
+      </div>
+      <div class="stack-tags">
+        <span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span><span class="chip">Python 3.12</span><span class="chip">SQLAlchemy async</span><span class="chip">PostgreSQL 16</span><span class="chip">Redis</span><span class="chip">Celery</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Gemini</span>
+      </div>
+      <div class="proj-foot">
+        <a class="link-btn" href="https://viral-scout-yt.vercel.app" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Open live demo
+        </a>
+        <a class="link-btn" href="https://github.com/edupersa/viral-scout-yt" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          Source code
+        </a>
+      </div>
+    </article>
+
+    <!-- PROJECT 02 — Igeneris -->
+    <article class="proj">
+      <div class="proj-head">
+        <div>
+          <div class="proj-id">/ 02 — Client engagement · PoC + MVP</div>
+          <h3>Igeneris Travel AI</h3>
+        </div>
+        <span class="tag">B2B · 120 employees</span>
+      </div>
+      <div class="proj-body">
+        <p>An AI platform for a <strong>120-person B2B travel agency</strong> (via Igeneris Innovation Consultancy). It analyzes scattered demand signals — TripAdvisor, Booking, Instagram reviews — and generates <strong>ready-to-publish campaign content</strong> plus a sales assistant, cutting campaign creation from hours to minutes.</p>
+
+        <div class="metrics">
+          <div class="metric"><div class="m-num">€192<span class="u">K</span></div><div class="m-cap">/year documented ROI in content savings</div></div>
+          <div class="metric"><div class="m-num">~70<span class="u">%</span></div><div class="m-cap">Faster campaigns · 4h → under 75 min</div></div>
+          <div class="metric"><div class="m-num">120</div><div class="m-cap">Concurrent users — MVP architected for scale</div></div>
+        </div>
+
+        <ul class="bullets">
+          <li>Analyzed the bottleneck — 40 agents, <strong>~4h/week each on manual campaigns</strong> — and designed an LLM-based solution to match.</li>
+          <li>Built a <strong>production PoC</strong> (Python + Streamlit + Gemini 2.5 Flash): a Market Analysis module and a Sales Assistant, both driven by structured JSON output.</li>
+          <li>Implemented advanced <strong>prompt engineering</strong> — segment-specific inference rules, retry with exponential backoff, JSON guardrails.</li>
+          <li>Designed the production <strong>RAG architecture</strong>: n8n → Pinecone vector DB → Gemini → React → multi-channel output (Meta Ads, Email, CRM).</li>
+          <li><strong>Presented and defended it live in Madrid</strong> to non-technical stakeholders, translating the AI/RAG design into clear business impact.</li>
+        </ul>
+      </div>
+      <div class="stack-tags">
+        <span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Gemini 2.5 Flash</span><span class="chip">RAG</span><span class="chip">Pinecone</span><span class="chip">n8n</span><span class="chip">Prompt engineering</span><span class="chip">Structured JSON</span>
+      </div>
+    </article>
+
+    <!-- Additional consulting -->
+    <article class="proj">
+      <div class="proj-head">
+        <div>
+          <div class="proj-id">/ 03 — Ongoing consulting</div>
+          <h3>Automation &amp; RAG engagements</h3>
+        </div>
+      </div>
+      <div class="proj-body">
+        <ul class="bullets">
+          <li>Designed a <strong>Telegram → OCR → Google Sheets</strong> invoice pipeline on n8n: captures receipts, extracts structured data, classifies expenses, syncs for review.</li>
+          <li>Shipped <strong>RAG assistants</strong> on OpenAI APIs for customer service and internal knowledge retrieval.</li>
+          <li>Cut manual coordination workload <strong>~40%</strong> with AI-driven automation, and improved a React app's frontend performance <strong>~30%</strong> via component refactoring.</li>
+        </ul>
+      </div>
+      <div class="stack-tags">
+        <span class="chip">n8n</span><span class="chip">OpenAI API</span><span class="chip">OCR</span><span class="chip">RAG</span><span class="chip">Google Sheets API</span><span class="chip">React</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Toolkit</span>
+      <h2>What I build with.</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4>Frontend</h4>
+        <ul>
+          <li>React 19</li><li>TypeScript (strict)</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>TanStack Query</li><li>Zustand</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h4>Backend</h4>
+        <ul>
+          <li>Python 3.12</li><li>FastAPI</li><li>Node.js · NestJS</li><li>SQLAlchemy (async)</li><li>Celery</li><li>Pydantic</li><li>REST API design</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h4>AI / LLM</h4>
+        <ul>
+          <li>Google Gemini</li><li>OpenAI API</li><li>RAG systems</li><li>Pinecone</li><li>Prompt engineering</li><li>Structured output</li><li>OCR pipelines</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h4>Data &amp; DevOps</h4>
+        <ul>
+          <li>PostgreSQL · MySQL</li><li>Redis · MongoDB</li><li>Docker · Compose</li><li>GitHub Actions</li><li>Vercel · Railway</li><li>pytest · Vitest</li><li>ruff · mypy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATH / TIMELINE ============ -->
+<section id="path">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The path</span>
+      <h2>From the factory floor to the deploy pipeline.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item hot">
+        <div class="tl-when">Jan 2025 — Present</div>
+        <div class="tl-role">Senior Full Stack &amp; AI Engineer</div>
+        <div class="tl-co">Independent Consultant · Valencia, Spain</div>
+        <p>Building AI-powered products end-to-end — ViralScout (live SaaS) and Igeneris Travel AI (PoC + MVP) — plus automation and RAG engagements.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">Feb 2022 — Dec 2024</div>
+        <div class="tl-role">Software Engineer &amp; Technical Lead</div>
+        <div class="tl-co">Power Electronics · Spain</div>
+        <ul class="tl-pts">
+          <li>Introduced a <strong>REST API layer</strong> where none existed, unlocking self-service data access across departments.</li>
+          <li>Consolidated <strong>50+ test stations</strong> into one architecture; built React dashboards used by <strong>150+ users</strong>.</li>
+          <li>Mentored engineers into modern web tooling (React, PostgreSQL optimization) and set dev standards.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">Feb 2020 — Jan 2022</div>
+        <div class="tl-role">Automation &amp; Test Systems Engineer</div>
+        <div class="tl-co">Power Electronics · Spain · Mexico · USA</div>
+        <ul class="tl-pts">
+          <li>Automated test benches for renewable-energy equipment; led commissioning across three countries.</li>
+          <li>Wrote Python data-analysis pipelines to surface early failure patterns in high-volume test data.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2011 — 2020</div>
+        <div class="tl-role">13 years across automation &amp; data</div>
+        <div class="tl-co">Chile · Panama · Venezuela</div>
+        <ul class="tl-pts">
+          <li><strong>SIDETUR:</strong> cut unplanned downtime <strong>~35%</strong>; executed 7 PLC migrations (Siemens S5 → S7).</li>
+          <li><strong>Vitamina:</strong> improved SQL reporting speed ~25% across 50+ centers.</li>
+          <li><strong>Creative Technologies:</strong> deployed control systems and trained 20+ engineers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <span class="eyebrow" style="justify-content:center">Let's talk</span>
+      <h2>Looking for a full-stack engineer who <span class="accent">ships AI products</span>?</h2>
+      <p>Open to full-stack and AI-integration roles — remote or on-site across Spain and the EU, with timezone overlap for the US.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:leperazas@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><polyline points="4 6 12 13 20 6"/></svg>
+          leperazas@gmail.com
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/edupersa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+      <div class="contact-meta">
+        <span>📍 Valencia, Spain</span>
+        <span>✉ leperazas@gmail.com</span>
+        <span>☎ +34 698 630 393</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap foot-inner">
+    <p class="mono">Luis Eduardo Peraza Salazar</p>
+    <p class="mono">Built &amp; designed by me · 2026</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navlinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>
+</body>
+</html>
